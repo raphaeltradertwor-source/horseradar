@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HorseRadar</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-stars"></div>
+  <div class="bg-nebula"></div>
+
+  <div class="page">
+    <header class="topbar">
+      <div class="brandWrap">
+        <div class="brandLogo">🐎</div>
+        <div class="brandText">
+          <div class="eyebrow">BUILDING IN PUBLIC</div>
+          <div class="brandName">HorseRadar</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <a href="#" class="navLink active">Scanner</a>
+        <a href="#" class="navLink">Alpha Signals</a>
+        <a href="#" class="navLink">Docs</a>
+        <a href="#" class="navLink">Pricing</a>
+      </nav>
+
+      <button class="walletBtn" onclick="connectWallet()">Connect Wallet (PRO)</button>
+    </header>
+
+    <section class="hero">
+      <div class="heroLeft">
+        <div class="heroBadge">SOLANA ALPHA INTELLIGENCE ENGINE</div>
+        <h1>Detect early signals before the market notices.</h1>
+        <p>
+          Scan Solana tokens, evaluate risk, measure momentum and generate AI insight
+          reports with the GreenHorse visual identity.
+        </p>
+
+        <div class="searchPanel">
+          <div class="searchRow">
+            <input id="token" placeholder="Paste Solana token address" />
+            <button class="scanBtn" onclick="scanToken()">Scan Token</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="heroRight">
+        <div class="gaugeCard">
+          <div class="gaugeTitle">Alpha Probability</div>
+
+          <div class="gaugeBox">
+            <svg viewBox="0 0 320 220" class="gaugeSvg">
+              <defs>
+                <linearGradient id="gaugeGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#20d86f"></stop>
+                  <stop offset="55%" stop-color="#cce95d"></stop>
+                  <stop offset="82%" stop-color="#ffb14a"></stop>
+                  <stop offset="100%" stop-color="#ff5668"></stop>
+                </linearGradient>
+              </defs>
+
+              <path
+                d="M40 170 A120 120 0 0 1 280 170"
+                fill="none"
+                stroke="rgba(255,255,255,.10)"
+                stroke-width="20"
+                stroke-linecap="round"
+              />
+
+              <path
+                id="gaugeProgress"
+                d="M40 170 A120 120 0 0 1 280 170"
+                fill="none"
+                stroke="url(#gaugeGradient)"
+                stroke-width="20"
+                stroke-linecap="round"
+                stroke-dasharray="377"
+                stroke-dashoffset="377"
+              />
+
+              <line
+                id="gaugeNeedle"
+                x1="160"
+                y1="170"
+                x2="160"
+                y2="72"
+                stroke="#e9fff0"
+                stroke-width="5"
+                stroke-linecap="round"
+              />
+
+              <circle
+                cx="160"
+                cy="170"
+                r="9"
+                fill="#c8ffd8"
+                stroke="#2ee57c"
+                stroke-width="4"
+              />
+            </svg>
+
+            <div class="gaugeCenter">
+              <div class="gaugePercent" id="alphaScore">0%</div>
+              <div class="gaugeLabel" id="alphaTier">No Signal</div>
+            </div>
+          </div>
+
+          <div class="gaugeBottom">
+            <div class="signalPill" id="alphaSignal">Waiting for scan</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="sectionTitle">Token Overview</div>
+
+      <div class="gridCards grid4">
+        <div class="card tokenMainCard">
+          <span>Token</span>
+          <div class="tokenMainRow">
+            <img id="tokenIcon" class="tokenIcon" src="" alt="token icon" />
+            <div id="tokenName">-</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <span>Symbol</span>
+          <div id="tokenSymbol">-</div>
+        </div>
+
+        <div class="card">
+          <span>Source</span>
+          <div id="tokenSource">-</div>
+        </div>
+
+        <div class="card">
+          <span>Status</span>
+          <div id="tokenStatus">-</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="sectionTitle">Market Data</div>
+
+      <div class="gridCards grid4">
+        <div class="card metricCard">
+          <span>Price</span>
+          <div id="price">N/A</div>
+        </div>
+
+        <div class="card metricCard">
+          <span>Liquidity</span>
+          <div id="liquidity">N/A</div>
+        </div>
+
+        <div class="card metricCard">
+          <span>Volume 24h</span>
+          <div id="volume">N/A</div>
+        </div>
+
+        <div class="card metricCard">
+          <span>Market Cap</span>
+          <div id="mcap">N/A</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="sectionHeader">
+        <div class="sectionTitle">Free Analysis</div>
+        <div class="sectionTag">AVAILABLE</div>
+      </div>
+
+      <div class="gridCards grid3">
+        <div class="card featuredCard">
+          <span>Risk Score</span>
+          <div id="riskScore" class="riskBadge">-</div>
+        </div>
+
+        <div class="card">
+          <span>Liquidity Strength</span>
+          <div id="liquidityStrength">Unknown</div>
+        </div>
+
+        <div class="card">
+          <span>Activity Level</span>
+          <div id="activityLevel">Unknown</div>
+        </div>
+
+        <div class="card">
+          <span>Contract Safety</span>
+          <div id="contractSafety">Unknown</div>
+        </div>
+
+        <div class="card">
+          <span>Token Stage</span>
+          <div id="tokenStage">Unknown</div>
+        </div>
+
+        <div class="card alphaCard">
+          <span>Alpha Signal</span>
+          <div id="alphaPattern">No Signal</div>
+        </div>
+      </div>
+    </section>
+
+<section class="panel">
+  <div class="sectionHeader">
+    <div class="sectionTitle">Token Insight Report</div>
+    <div class="sectionTag">AI ANALYSIS</div>
+  </div>
+
+  <div class="reportContainer">
+    <button type="button" class="reportBtn" id="reportToggleBtn" onclick="toggleReport()">
+      View AI Analysis
+    </button>
+
+    <div id="tokenReportWrap" class="reportHidden">
+      <div class="reportCard">
+        <div id="tokenReport" class="reportText">
+          Run a scan to generate the token analysis report.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="sectionHeader">
+    <div class="sectionTitle">PRO Intelligence</div>
+    <div class="sectionTag proTag">LOCKED</div>
+  </div>
+
+  <div class="proIntro">
+    Advanced analytics are locked in HorseRadar PRO. Live alerts, smart money tracking,
+    sniper analysis and wallet intelligence will unlock after PRO access is enabled.
+  </div>
+
+  <div class="gridCards grid3">
+    <div class="card proLocked">
+      <span>Live Alpha Alerts</span>
+      <div>PRO Required</div>
+      <button type="button" class="unlockBtn lockedBtn" onclick="connectWallet()">Locked</button>
+    </div>
+
+    <div class="card proLocked">
+      <span>Smart Money Radar</span>
+      <div>PRO Required</div>
+      <button type="button" class="unlockBtn lockedBtn" onclick="connectWallet()">Locked</button>
+    </div>
+
+    <div class="card proLocked">
+      <span>Sniper Radar</span>
+      <div>PRO Required</div>
+      <button type="button" class="unlockBtn lockedBtn" onclick="connectWallet()">Locked</button>
+    </div>
+
+    <div class="card proLocked">
+      <span>Wallet Heatmap</span>
+      <div>PRO Required</div>
+      <button type="button" class="unlockBtn lockedBtn" onclick="connectWallet()">Locked</button>
+    </div>
+
+    <div class="card proLocked">
+      <span>Holder Radar</span>
+      <div>PRO Required</div>
+      <button type="button" class="unlockBtn lockedBtn" onclick="connectWallet()">Locked</button>
+    </div>
+
+    <div class="card proLocked">
+      <span>Dev Wallet Trace</span>
+      <div>PRO Required</div>
+      <button type="button" class="unlockBtn lockedBtn" onclick="connectWallet()">Locked</button>
+    </div>
+  </div>
+</section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
+
+
